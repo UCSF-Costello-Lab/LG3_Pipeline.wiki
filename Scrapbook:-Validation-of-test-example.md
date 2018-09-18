@@ -32,10 +32,12 @@ $ diff -u <(cd ${truth}; du -b ${path}/Z00*t/*) <(du -b ${path}/Z00*t/*)
 
 ## _run_Recal
 
-The following output should be empty (because all the BAI files should be of identical sizes):
+The following output should be empty (because all files should be of the "human-readable" size and BAI files identical):
 ```sh
 $ path=output/LG3/exomes_recal
 $ diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
+$ diff -u <(cd ${truth}; du -h ${path}/Patient*t/*) <(du -h ${path}/Patient*t/*)
+$ diff -u <(cd ${truth}; du -h ${path}/Patient*t/germline/*) <(du -h ${path}/Patient*t/germline/*)
 $ diff -u <(cd ${truth}; du -b ${path}/Patient*t/*.bai) <(du -b ${path}/Patient*t/*.bai)
-$ diff -u <(cd ${truth}; du -b ${path}/Pati/Patient*t/germline/ent*t/*{alignment_summary,hybrid_selection,insert_size}_metrics) <(du -b ${path}/Patient*t/*{alignment_summary,hybrid_selection,insert_size}_metrics)
-``` 
+```
+ 
