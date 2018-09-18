@@ -79,11 +79,21 @@ The following output should be empty (because all files should be of the "human-
 path=output/LG3/MAF
 diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
 diff -u <(cd ${truth}; du -h ${path}/Patient*t_*/*) <(du -h ${path}/Patient*t_*/*)
+diff -u <(cd ${truth}; du -b ${path}/Patient*t_*/*.wig) <(du -b ${path}/Patient*t_*/*.wig)
 ```
+Comment: There could be a minor difference in WIG content:
+```diff
+for ff in ${path}/Patient*t_*/*.wig; do diff -U 0 $truth/$ff $ff; done
+--- /cbc/henrik/LG3_Pipeline/tests/Patient157t-truth-20180914/output/LG3/mutations/Patient157t_mutect/NOR-Z00599t__TUM-Z00600t.snvs.coverage.mutect.wig      2018-09-15 14:09:40.391889978 -0700
++++ output/LG3/mutations/Patient157t_mutect/NOR-Z00599t__TUM-Z00600t.snvs.coverage.mutect.wig   2018-09-18 15:34:03.471534304 -0700
+@@ -12590739 +12590739 @@
+-0
++1
+```
+
 and
 ```sh
 path=output/LG3/MutInDel
 diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
-## FIXME: Is this true?
 diff -u <(cd ${truth}; du -h ${path}/*) <(du -h ${path}/*)
 ```
