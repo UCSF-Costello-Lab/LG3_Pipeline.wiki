@@ -14,14 +14,21 @@ $ diff -u <(tree -I '*_2018*' output) <(tree -I '*_2018*' ${truth}/output)
 
 ## _run_Trim
 
-The following output should be empty (because all files should be of identical sizes):
+The following output should be empty (because all files should be of identical size):
 ```sh
 $ diff -u <(cd ${truth}; du -b output/Z00*t-trim/*) <(du -b output/Z00*t-trim/*)
 ```	     
 
 ## _run_Align_gz
 
-The following output should be empty (because all files should be of identical sizes):
+The following output should be empty (because all files should be of identical size):
 ```sh
 $ diff -u <(cd ${truth}; du -b output/LG3/exomes/Z00*t/*) <(du -b output/LG3/exomes/Z00*t/*)
 ``` 
+
+## _run_Recal
+
+The following output should be empty (because all the BAI files should be of identical size):
+```sh
+diff -u <(cd ${truth}; du -b output/LG3/exomes_recal/Patient157t/*.bai) <(du -b output/LG3/exomes_recal/Patient157t/*.bai)
+```
