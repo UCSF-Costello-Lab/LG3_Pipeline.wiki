@@ -8,7 +8,7 @@ truth=/cbc/henrik/LG3_Pipeline/tests/Patient157t-truth-20180914
 ## Existance of folders and files
 
 ```sh
-$ diff -u <(tree -I '*_2018*' output) <(tree -I '*_2018*' ${truth}/output)
+$ diff -u <(tree -I '*_2018*' output) <(cd ${truth}; tree -I '*_2018*' output)
 ```
 
 ## _run_Trim
