@@ -32,7 +32,7 @@ $ diff -u <(cd ${truth}; du -b ${path}/Z00*t/*) <(du -b ${path}/Z00*t/*)
 
 ## _run_Recal
 
-The following output should be empty (because all files should be of the "human-readable" size and BAI files identical):
+The following output should be empty (because all files should be of the "human-readable" size and BAI files of identical size):
 ```sh
 $ path=output/LG3/exomes_recal
 $ diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
@@ -41,3 +41,13 @@ $ diff -u <(cd ${truth}; du -h ${path}/Patient*t/germline/*) <(du -h ${path}/Pat
 $ diff -u <(cd ${truth}; du -b ${path}/Patient*t/*.bai) <(du -b ${path}/Patient*t/*.bai)
 ```
  
+## _run_MutDet
+
+The following output should be empty (because all files should be of the "human-readable" size):
+
+```sh
+$ path=output/LG3/mutations
+$ diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
+## FIXME: Is this one true?!?
+$ diff -u <(cd ${truth}; du -h ${path}/Patient*t_mutect/*) <(du -h ${path}/Patient*t_mutect/*)
+```
