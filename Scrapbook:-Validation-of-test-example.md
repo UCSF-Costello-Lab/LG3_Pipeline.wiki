@@ -68,7 +68,6 @@ diff -u <(cd ${truth}; du -h ${path}/Patient*t_mutect/* | grep -vF .bed) <(du -h
 When `_run_PostMut_`, which produce BED files, has been, we can do a full comparison:
 ```sh
 diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
-## FIXME: Is this one true?!?
 diff -u <(cd ${truth}; du -h ${path}/Patient*t_mutect/*) <(du -h ${path}/Patient*t_mutect/*)
 ```
 
