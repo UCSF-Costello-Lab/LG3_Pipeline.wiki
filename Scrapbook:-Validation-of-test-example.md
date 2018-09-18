@@ -62,3 +62,25 @@ diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
 diff -u <(cd ${truth}; wc -l ${path}/Patient*t.pindel.cfg) <(wc -l ${path}/Patient*t.pindel.cfg)
 diff -u <(cd ${truth}; du -h ${path}/Patient*t_pindel/*) <(du -h ${path}/Patient*t_pindel/*)
 ```
+
+## _run_MutDet
+
+The following output should be empty (because all files should be of the "human-readable" size):
+
+
+```sh
+path=output/LG3/MAF
+diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
+diff -u <(cd ${truth}; du -h ${path}/Patient*t_*/*) <(du -h ${path}/Patient*t_*/*)
+```
+
+## _run_PostMut
+
+The following output should be empty (because all files should be of the "human-readable" size):
+
+```sh
+path=output/LG3/MutInDel
+diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
+## FIXME: Is this true?
+diff -u <(cd ${truth}; du -h ${path}/*) <(du -h ${path}/*)
+```
