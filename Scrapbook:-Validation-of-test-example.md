@@ -51,3 +51,14 @@ $ diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
 ## FIXME: Is this one true?!?
 $ diff -u <(cd ${truth}; du -h ${path}/Patient*t_mutect/*) <(du -h ${path}/Patient*t_mutect/*)
 ```
+
+## _run_Pindel
+
+The following output should be empty (because all files should be of the "human-readable" size):
+
+```sh
+path=output/LG3/pindel
+diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
+diff -u <(cd ${truth}; wc -l ${path}/Patient*t.pindel.cfg) <(wc -l ${path}/Patient*t.pindel.cfg)
+diff -u <(cd ${truth}; du -h ${path}/Patient*t_pindel/*) <(du -h ${path}/Patient*t_pindel/*)
+```
