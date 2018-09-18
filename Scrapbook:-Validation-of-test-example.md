@@ -35,7 +35,7 @@ $ diff -u <(cd ${truth}; du -b ${path}/Z00*t/*) <(du -b ${path}/Z00*t/*)
 The following output should be empty (because all the BAI files should be of identical sizes):
 ```sh
 $ path=output/LG3/exomes_recal
-$ diff -u <(tree ${path}) <(cd ${truth}; ${path})
+$ diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
 $ diff -u <(cd ${truth}; du -b ${path}/Patient*t/*.bai) <(du -b ${path}/Patient*t/*.bai)
-$ diff -u <(cd ${truth}; du -b ${path}/Patient*t/*{alignment_summary,hybrid_selection,insert_size}_metrics) <(du -b ${path}/Patient*t/*{alignment_summary,hybrid_selection,insert_size}_metrics)
+$ diff -u <(cd ${truth}; du -b ${path}/Pati/Patient*t/germline/ent*t/*{alignment_summary,hybrid_selection,insert_size}_metrics) <(du -b ${path}/Patient*t/*{alignment_summary,hybrid_selection,insert_size}_metrics)
 ``` 
