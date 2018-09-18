@@ -90,11 +90,11 @@ The following output should be empty (because all files should be of the "human-
 path=output/LG3/MAF
 diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
 diff -u <(cd ${truth}; du -h ${path}/Patient*t_*/*) <(du -h ${path}/Patient*t_*/*)
-diff -u <(cd ${truth}; du -b ${path}/Patient*t_*/*.wig) <(du -b ${path}/Patient*t_*/*.wig)
 ```
 and
 ```sh
 path=output/LG3/MutInDel
 diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
 diff -u <(cd ${truth}; du -h ${path}/*) <(du -h ${path}/*)
+diff -u ${truth}/${path}/Patient157t.R.mutations ${path}/Patient157t.R.mutations
 ```
