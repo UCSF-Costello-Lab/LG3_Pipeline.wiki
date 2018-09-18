@@ -25,7 +25,7 @@ $ diff -u <(du -b ${path}/Z00*t-trim/*) <(cd ${truth}; du -b ${path}/Z00*t-trim/
 The following output should be empty (because all files should be of identical sizes):
 ```sh
 $ path=output/LG3/exomes
-$ diff -u <(tree ${path}) <(cd ${truth}; ${path})
+$ diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
 $ diff -u <(cd ${truth}; du -b ${path}/Z00*t/*) <(du -b ${path}/Z00*t/*)
 ``` 
 
