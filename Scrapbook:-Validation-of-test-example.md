@@ -53,7 +53,7 @@ diff -u <(tree -I '*.bed' ${path}) <(cd ${truth}; tree -I '*.bed' ${path})
 diff -u <(cd ${truth}; du -h ${path}/Patient*t_mutect/* | grep -vF .bed) <(du -h ${path}/Patient*t_mutect/* | grep -vF .bed)
 ```
 
-When `_run_PostMut_, which produce BED files, has been, we can do a full comparison:
+When `_run_PostMut_`, which produce BED files, has been, we can do a full comparison:
 ```sh
 diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
 ## FIXME: Is this one true?!?
