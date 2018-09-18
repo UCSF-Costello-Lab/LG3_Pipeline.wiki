@@ -5,28 +5,30 @@ The reference results to compare to:
 truth=/cbc/henrik/LG3_Pipeline/tests/Patient157t-truth-20180914
 ```
 
-## Existance of folders and files
+## Existence of folders and files
+
+The following output should be empty (because all files should exist):
 
 ```sh
-$ diff -u <(tree -I '*_2018*' output) <(cd ${truth}; tree -I '*_2018*' output)
+diff -u <(tree -I '*_2018*' output) <(cd ${truth}; tree -I '*_2018*' output)
 ```
 
 ## _run_Trim
 
 The following output should be empty (because all files should be of identical sizes):
 ```sh
-$ path=output
-$ diff -u <(tree ${path}/Z00*t-trim) <(cd ${truth}; tree ${path}/Z00*t-trim)
-$ diff -u <(du -b ${path}/Z00*t-trim/*) <(cd ${truth}; du -b ${path}/Z00*t-trim/*)
+path=output
+diff -u <(tree ${path}/Z00*t-trim) <(cd ${truth}; tree ${path}/Z00*t-trim)
+diff -u <(du -b ${path}/Z00*t-trim/*) <(cd ${truth}; du -b ${path}/Z00*t-trim/*)
 ```	     
 
 ## _run_Align_gz
 
 The following output should be empty (because all files should be of identical sizes):
 ```sh
-$ path=output/LG3/exomes
-$ diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
-$ diff -u <(cd ${truth}; du -b ${path}/Z00*t/*) <(du -b ${path}/Z00*t/*)
+path=output/LG3/exomes
+diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
+diff -u <(cd ${truth}; du -b ${path}/Z00*t/*) <(du -b ${path}/Z00*t/*)
 ``` 
 
 
@@ -34,11 +36,11 @@ $ diff -u <(cd ${truth}; du -b ${path}/Z00*t/*) <(du -b ${path}/Z00*t/*)
 
 The following output should be empty (because all files should be of the "human-readable" size and BAI files of identical size):
 ```sh
-$ path=output/LG3/exomes_recal
-$ diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
-$ diff -u <(cd ${truth}; du -h ${path}/Patient*t/*) <(du -h ${path}/Patient*t/*)
-$ diff -u <(cd ${truth}; du -h ${path}/Patient*t/germline/*) <(du -h ${path}/Patient*t/germline/*)
-$ diff -u <(cd ${truth}; du -b ${path}/Patient*t/*.bai) <(du -b ${path}/Patient*t/*.bai)
+path=output/LG3/exomes_recal
+diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
+diff -u <(cd ${truth}; du -h ${path}/Patient*t/*) <(du -h ${path}/Patient*t/*)
+diff -u <(cd ${truth}; du -h ${path}/Patient*t/germline/*) <(du -h ${path}/Patient*t/germline/*)
+diff -u <(cd ${truth}; du -b ${path}/Patient*t/*.bai) <(du -b ${path}/Patient*t/*.bai)
 ```
  
 ## _run_MutDet
@@ -46,10 +48,10 @@ $ diff -u <(cd ${truth}; du -b ${path}/Patient*t/*.bai) <(du -b ${path}/Patient*
 The following output should be empty (because all files should be of the "human-readable" size):
 
 ```sh
-$ path=output/LG3/mutations
-$ diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
+path=output/LG3/mutations
+diff -u <(tree ${path}) <(cd ${truth}; tree ${path})
 ## FIXME: Is this one true?!?
-$ diff -u <(cd ${truth}; du -h ${path}/Patient*t_mutect/*) <(du -h ${path}/Patient*t_mutect/*)
+diff -u <(cd ${truth}; du -h ${path}/Patient*t_mutect/*) <(du -h ${path}/Patient*t_mutect/*)
 ```
 
 ## _run_Pindel
