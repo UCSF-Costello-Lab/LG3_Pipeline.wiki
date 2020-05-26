@@ -1,10 +1,12 @@
 Define shell function:
 ```sh
-prune_lg3() { sed -E 's/lg3-demo-[^/]+/lg3-demo/g' | sed -E 's/LG3_Pipeline-[0-9-]+/LG3_Pipeline/g' | sed -E 's/[0-9]+.cclc01.som.ucsf.edu/NNN.cclc01.som.ucsf.edu/g' | sed -E 's/2020-..-.. ..:..:../YYYY-MM-DD hh:mm:ss/g'; }
+prune_timestamps() { sed -E 's/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9]/YYYY-MM-DD hh:mm:ss/g' | sed -E 's/[0-9][0-9]:[0-9][0-9]:[0-9][0-9],[0-9][0-9][0-9]/hh:mm:ss,uuu/g' | sed -E 's/[A-Z][a-z]+ [A-Z][a-z]+ [0-9]+ [0-9][0-9]:[0-9][0-9]:[0-9][0-9] [A-Z][A-Z][A-Z] [0-9][0-9][0-9][0-9]/DDD MMMM DD hh:mm:ss TZ YYYY/g'; }
 
-prune_gatk() { sed -E '/^(real|user|sys)/d' | sed -E '/^WARN  ..:..:..,... RestStorageService - Error Response/d' | sed -E 's/[0-9][0-9]:[0-9][0-9]:[0-9][0-9],[0-9][0-9][0-9]/hh:mm:ss,uuu/g'; }
+prune_lg3() { sed -E 's/lg3-demo-[^/]+/lg3-demo/g' | sed -E 's/LG3_Pipeline-[0-9-]+/LG3_Pipeline/g' | sed -E 's/[0-9]+.cclc01.som.ucsf.edu/NNN.cclc01.som.ucsf.edu/g' | prune_timestamps; }
 
-prune() { prune_lg3 | prune_gatk; }
+prune_gatk() { sed -E '/^(real|user|sys)/d' | sed -E '/^WARN  ..:..:..,... RestStorageService - Error Response/d' | prune_timestamps; }
+
+prune() { prune_timestamps | prune_lg3 | prune_gatk; }
 ```
 
 Compare:
