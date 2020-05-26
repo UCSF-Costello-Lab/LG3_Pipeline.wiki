@@ -1,8 +1,10 @@
 Define shell function:
 ```sh
+prune_lg3() { sed -E 's/lg3-demo-[^/]+/lg3-demo/g' | sed -E 's/LG3_Pipeline-[0-9-]+/LG3_Pipeline/g' | sed -E 's/[0-9]+.cclc01.som.ucsf.edu/NNN.cclc01.som.ucsf.edu/g' | sed -E 's/2020-..-.. ..:..:../YYYY-MM-DD hh:mm:ss/g'; }
+
 prune_gatk() { sed -E '/^(real|user|sys)/d' | sed -E '/^WARN  ..:..:..,... RestStorageService - Error Response/d' | sed -E 's/[0-9][0-9]:[0-9][0-9]:[0-9][0-9],[0-9][0-9][0-9]/hh:mm:ss,uuu/g'; }
 
-prune() { sed -E 's/lg3-demo-[^/]+/lg3-demo/g' | sed -E 's/LG3_Pipeline-[0-9-]+/LG3_Pipeline/g' | sed -E 's/[0-9]+.cclc01.som.ucsf.edu/NNN.cclc01.som.ucsf.edu/g' | sed -E 's/2020-..-.. ..:..:../YYYY-MM-DD hh:mm:ss/g' | prune_gatk; }
+prune() { prune_lg3 | prune_gatk; }
 ```
 
 Compare:
